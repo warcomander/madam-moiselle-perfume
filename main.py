@@ -13,10 +13,20 @@ ENTRY = ("Madam Moiselle EDP, 10ml: 2ml oils in 8ml alcohol. "
          "Base: patchouli, white musk, vanilla, vetiver, tonka, opoponax. "
          "Macerate 4 wks dark, filter, patch-test; bergamot phototoxic.")
 
+# All 14 notes from the brief must appear; guard against accidental loss.
+NOTES = ("orange", "mandarin", "bergamot", "orange blossom",
+         "Turkish rose", "jasmine", "ylang-ylang", "mimosa",
+         "patchouli", "white musk", "vanilla", "vetiver", "tonka",
+         "opoponax")
+
 
 def main():
     if not (1 <= len(ENTRY) <= 280) or not ENTRY.strip():
         print(f"entry length {len(ENTRY)} outside 1-280 gate", file=sys.stderr)
+        return 1
+    missing = [n for n in NOTES if n.lower() not in ENTRY.lower()]
+    if missing:
+        print(f"entry missing notes: {missing}", file=sys.stderr)
         return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
